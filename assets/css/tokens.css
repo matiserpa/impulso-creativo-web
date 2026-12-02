@@ -66,7 +66,7 @@
   --font-text:    'Urbanist', system-ui, sans-serif;
 
   /* Tamaños fluid */
-  --text-xs:    11px;
+  --text-xs:    12px;
   --text-sm:    13px;
   --text-base:  clamp(14px, 1.1vw, 16px);
   --text-md:    clamp(16px, 1.3vw, 18px);
