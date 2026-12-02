@@ -186,6 +186,7 @@ strong { font-weight: 600; }
   font-weight: 600;
   color: var(--tierra);
   letter-spacing: 0.3px;
+  white-space: nowrap;
   transition: color var(--dur-fast) var(--ease);
 }
 .nav-links a:hover,
@@ -406,6 +407,26 @@ strong { font-weight: 600; }
 /* ═══════════════════════════════════════
    MOBILE NAV OVERLAY
 ═══════════════════════════════════════ */
+/* El menú tiene seis ítems: pasa a hamburguesa antes que el resto del layout */
+@media (max-width: 1080px) {
+  .nav-links {
+    display: none;
+    position: fixed;
+    inset: 0; top: 68px;
+    background: var(--marfil);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-xl);
+    border-top: 1px solid var(--borde);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { font-size: 20px; color: var(--negro); }
+  .nav-cta { margin-left: 0; }
+  .nav-toggle { display: flex; }
+}
+
 @media (max-width: 820px) {
   .nav-links {
     display: none;

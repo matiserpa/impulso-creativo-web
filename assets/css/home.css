@@ -25,6 +25,7 @@
 .hero-heading {
   margin-bottom: var(--space-md);
   line-height: 1.03;
+  font-size: clamp(38px, 4.6vw, 62px);
 }
 
 .hero-desc {
@@ -94,6 +95,13 @@
   width: 1px; height: 40px;
   background: var(--borde);
   justify-self: center;
+}
+
+.hero-photo {
+  width: 100%;
+  display: block;
+  border: 0.5px solid var(--borde);
+  border-radius: var(--radius-lg);
 }
 
 /* Scroll hint */
@@ -224,6 +232,67 @@
 .case-result { font-size: var(--text-sm); color: var(--tierra); }
 .case-card .btn-ghost { margin-top: auto; }
 
+/* ══ CÓMO FUNCIONA ══ */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+}
+
+.steps-card { padding: var(--space-md); }
+
+.steps-list {
+  counter-reset: paso;
+  display: flex; flex-direction: column; gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+.steps-list li {
+  counter-increment: paso;
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.steps-list li::before {
+  content: counter(paso);
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--verde-muted);
+  border: 0.5px solid var(--borde);
+  color: var(--verde);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.steps-list .body-text { font-size: var(--text-sm); }
+.steps-list strong { color: var(--negro); }
+
+/* ══ CASO DESTACADO ══ */
+.case-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+  padding: var(--space-md);
+}
+.case-feature img {
+  width: 100%;
+  display: block;
+  border-radius: var(--radius-md);
+}
+
+.case-stats { margin-top: var(--space-md); }
+
+.stat-label--long {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--tierra);
+  line-height: 1.5;
+}
+
 /* ══ CTA ESMERALDA ══ */
 .section-cta-green {
   background: var(--crema);
@@ -262,6 +331,8 @@
   .hero-visual { display: none; }
   .pillars-grid { grid-template-columns: 1fr; gap: var(--space-sm); }
   .cases-grid { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .case-feature { grid-template-columns: 1fr; gap: var(--space-md); }
   .cta-green-inner { grid-template-columns: 1fr; gap: var(--space-lg); }
   .cta-green-actions { flex-direction: row; flex-wrap: wrap; }
 }
