@@ -97,11 +97,41 @@
   justify-self: center;
 }
 
-.hero-photo {
-  width: 100%;
+/* Tarjeta del recorrido: texto real, para que se lea a cualquier ancho */
+.hero-flow { padding: var(--space-md); }
+
+.hero-flow-list {
+  display: flex; flex-direction: column;
+  margin-top: var(--space-sm);
+}
+.hero-flow-list li {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: var(--space-sm);
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--borde);
+}
+.hero-flow-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+.hero-flow-num {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--verde);
+  line-height: 1;
+}
+.hero-flow-list strong {
   display: block;
-  border: 0.5px solid var(--borde);
-  border-radius: var(--radius-lg);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--negro);
+  line-height: 1.3;
+}
+.hero-flow-sub {
+  display: block;
+  font-size: var(--text-base);
+  font-weight: 400;
+  color: var(--tierra);
 }
 
 /* Scroll hint */
@@ -144,6 +174,7 @@
 }
 
 .pillar-title { margin-bottom: 4px; }
+.pillar-card .body-text { font-weight: 400; }
 
 /* ══ SECTION HEADER ══ */
 .section-header {
@@ -184,7 +215,8 @@
 .service-title { font-size: var(--text-lg); }
 
 .service-card .body-text {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
+  font-weight: 400;
   flex: 1;
 }
 
@@ -264,7 +296,7 @@
   font-weight: 700;
   display: flex; align-items: center; justify-content: center;
 }
-.steps-list .body-text { font-size: var(--text-sm); }
+.steps-list .body-text { font-size: var(--text-base); font-weight: 400; }
 .steps-list strong { color: var(--negro); }
 
 /* ══ CASO DESTACADO ══ */
