@@ -141,6 +141,13 @@
   /* ── Formulario de diagnóstico (Formspree) ── */
   var dlg = document.getElementById('diag');
   var form = document.getElementById('diag-form');
+  var comentario = form && form.querySelector('textarea[name="comentario"]');
+  var contador = document.getElementById('diag-count');
+  if (comentario && contador) {
+    comentario.addEventListener('input', function () {
+      contador.textContent = comentario.value.length + ' de 500';
+    });
+  }
   if (dlg && form) {
     var ok = dlg.querySelector('.diag-ok');
     var origenActual = '';
@@ -187,7 +194,7 @@
       }).then(function (r) {
         if (!r.ok) throw new Error('error');
         track('generate_lead', { form: 'diagnostico', origen: form.origen.value, interes: form.interes.value });
-        form.reset(); form.hidden = true; ok.hidden = false;
+        form.reset(); if (contador) contador.textContent = '0 de 500'; form.hidden = true; ok.hidden = false;
       }).catch(function () {
         fail.hidden = false;
       }).then(function () {

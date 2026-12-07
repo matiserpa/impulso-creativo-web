@@ -342,8 +342,8 @@
 .diag-ok[hidden], .diag-form[hidden] { display: none; }
 .diag .h-card { margin-bottom: 6px; }
 .diag label { display: flex; flex-direction: column; gap: 6px; font-size: var(--text-sm); font-weight: 600; color: var(--negro); }
-.diag input { font: inherit; font-weight: 400; font-size: 16px; padding: 12px 14px; border: 1px solid var(--borde-fuerte); border-radius: var(--radius-sm); background: #fff; color: var(--negro); }
-.diag input:focus { outline: 2px solid var(--verde); outline-offset: 0; border-color: var(--verde); }
+.diag input, .diag textarea { font: inherit; font-weight: 400; font-size: 16px; padding: 12px 14px; border: 1px solid var(--borde-fuerte); border-radius: var(--radius-sm); background: #fff; color: var(--negro); }
+.diag input:focus, .diag textarea:focus { outline: 2px solid var(--verde); outline-offset: 0; border-color: var(--verde); }
 .diag-close { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; font-size: 24px; color: var(--tierra); }
 .diag .btn { justify-content: center; margin-top: 6px; }
 .diag-note { font-size: 12px; color: var(--tierra); text-align: center; }
@@ -410,3 +410,6 @@
 .sv-marcas-list a:hover img, .sv-marcas-list a:focus-visible img { filter: none; opacity: 1; }
 @media (max-width: 600px) { .sv-marcas-list { gap: 20px 40px; } .sv-marcas-list img { height: 56px; } }
 @media (prefers-reduced-motion: reduce) { .sv-marcas-list img { transition: none; } }
+.diag textarea { resize: vertical; min-height: 88px; line-height: 1.5; }
+.diag-opt { font-weight: 400; color: var(--tierra); }
+.diag-count { align-self: flex-end; font-size: 12px; font-weight: 400; color: var(--tierra); }
