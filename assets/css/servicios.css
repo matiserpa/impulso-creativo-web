@@ -24,7 +24,6 @@
 .btn-outline-inv { background: transparent; color: var(--marfil); border: 1.5px solid rgba(245,243,239,.6); }
 .btn-outline-inv:hover { background: var(--marfil); color: var(--verde); }
 .btn-outline-inv svg { width: 18px; height: 18px; }
-.nav-cta-solid { padding: 11px 22px; font-size: var(--text-sm); }
 .btn:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; }
 
 .label-inv { color: var(--caramelo); }
@@ -254,7 +253,8 @@
   .sbweb-lg .sbweb-hero img { max-height: 110px; }
   .sbweb-lg .sbweb-cards { display: none; }
   .laptop-lid { padding: 7px 7px 9px; border-radius: 10px 10px 0 0; }
-  .laptop-base { height: 9px; }
+  .laptop-base { height: 9px; margin: 0 -3%; }
+  .laptop { width: 94%; }
 }
 
 /* ══ CASO ══ */
@@ -319,10 +319,6 @@
 .sv-cta .sv-actions { justify-content: center; }
 .sv-cta .label-inv { color: rgba(245,243,239,.8); }
 
-/* ══ FOOTER ══ */
-.sv-footer { background: var(--bosque); border-top: 0; }
-.sv-footer-top { grid-template-columns: 2fr 1fr 1fr 1fr; }
-.sv-footer .footer-col-title { color: rgba(245,243,239,.7); }
 
 /* ══ WHATSAPP QUE SALUDA ══ */
 .wa-float { position: fixed; right: 24px; bottom: 24px; z-index: 300; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
@@ -354,15 +350,11 @@
 .diag-err, .diag-fail { font-size: 13px; color: var(--error); }
 
 /* ══ RESPONSIVE ══ */
-@media (max-width: 1080px) {
-  .nav-cta-solid { width: 100%; justify-content: center; }
-}
 @media (max-width: 960px) {
   .sv-hero-grid, .svc-grid, .sv-caso-grid, .sv-faq-grid { grid-template-columns: 1fr; }
   .svc--rev .svc-text { order: 0; }
   .plans, .steps { grid-template-columns: 1fr; }
   .plan--top, .plan--top.reveal.visible { transform: none; }
-  .sv-footer-top { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) {
   .pg-servicios main { padding-top: 80px; }
@@ -376,7 +368,6 @@
   .svc-foot .btn { width: 100%; justify-content: center; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stat { padding: 20px 16px; }
-  .sv-footer-top { grid-template-columns: 1fr; }
   .wa-bubble { width: 240px; }
   .wa-float { right: 16px; bottom: 16px; }
 }

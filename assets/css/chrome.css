@@ -1,0 +1,18 @@
+/* Menú y pie compartidos por todas las páginas (diseño de agencia 2026) */
+:root { --bosque: #1F4A38; }
+.nav-cta-solid { padding: 11px 22px; font-size: var(--text-sm); }
+.sv-footer { background: var(--bosque); border-top: 0; }
+.sv-footer-top { grid-template-columns: 2fr 1fr 1fr 1fr; }
+.sv-footer .footer-col-title { color: rgba(245,243,239,.7); }
+@media (max-width: 1080px) {
+  .nav-cta-solid { width: 100%; justify-content: center; }
+}
+@media (max-width: 960px) {
+  .sv-footer-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .sv-footer-top { grid-template-columns: 1fr; }
+}
+/* En las páginas internas el botón del menú es un enlace: que no tome el color de los links */
+.nav-links a.nav-cta-solid,
+.nav-links a.nav-cta-solid:hover { color: var(--marfil); font-size: var(--text-sm); }

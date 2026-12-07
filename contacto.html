@@ -52,6 +52,7 @@
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/page.css">
+  <link rel="stylesheet" href="assets/css/chrome.css">
 
   <link rel="icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -66,17 +67,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header class="site-header" id="site-header">
   <div class="wrapper nav-inner">
-    <a href="index.html" class="nav-logo" aria-label="Impulso Creativo — Inicio">
+    <a href="index.html" class="nav-logo" aria-label="Impulso Creativo, inicio">
       <img src="assets/img/logo-negro.svg" alt="Impulso Creativo" class="nav-logo-img">
     </a>
     <nav aria-label="Navegación principal">
       <ul class="nav-links" id="nav-links" role="list">
-        <li><a href="index.html#como-funciona">Cómo funciona</a></li>
-        <li><a href="index.html#caso">Caso CEPATAGONIA</a></li>
-        <li><a href="index.html#que-incluye">Qué incluye</a></li>
-        <li><a href="servicios.html">Otros servicios</a></li>
+        <li><a href="index.html#redes">Servicios</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="congresos.html">Congresos y eventos</a></li>
         <li><a href="nosotros.html">Nosotros</a></li>
-        <li><a href="contacto.html" aria-current="page" class="btn btn-primary nav-cta">Hablemos</a></li>
+        <li><a href="index.html?origen=header-contacto#diagnostico" class="btn btn-primary nav-cta-solid" data-origen="header-contacto" data-track="ir_diagnostico">Diagnóstico gratis</a></li>
       </ul>
     </nav>
     <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú">
@@ -263,40 +263,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer sv-footer">
   <div class="wrapper">
-    <div class="footer-top">
+    <div class="footer-top sv-footer-top">
       <div class="footer-brand">
         <a href="index.html"><img src="assets/img/logo-marfil.svg" alt="Impulso Creativo" class="nav-logo-img"></a>
-        <p class="footer-tagline">Convertimos tu marca en presencia digital real.</p>
+        <p class="footer-tagline">Comunicación para salud, estética y bienestar.</p>
       </div>
       <div>
-        <p class="footer-col-title">Páginas</p>
+        <p class="footer-col-title">Servicios</p>
         <ul class="footer-links-list" role="list">
-          <li><a href="congresos.html">Congresos y eventos</a></li>
-          <li><a href="servicios.html">Otros servicios</a></li>
+          <li><a href="index.html#redes">Redes sociales</a></li>
+          <li><a href="index.html#branding">Branding</a></li>
+          <li><a href="index.html#publicidad">Publicidad digital</a></li>
+          <li><a href="index.html#web">Diseño web</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Agencia</p>
+        <ul class="footer-links-list" role="list">
           <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="congresos.html">Congresos y eventos</a></li>
           <li><a href="nosotros.html">Nosotros</a></li>
           <li><a href="contacto.html">Contacto</a></li>
         </ul>
       </div>
       <div>
-        <p class="footer-col-title">Redes</p>
+        <p class="footer-col-title">Seguinos</p>
         <div class="footer-social">
-          <a href="https://instagram.com/impulsocreativo.ba" target="_blank" rel="noopener noreferrer">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            Instagram
-          </a>
-          <a href="https://linkedin.com/company/impulsocreativo-ba" target="_blank" rel="noopener noreferrer">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            LinkedIn
-          </a>
+          <a href="https://instagram.com/impulsocreativo.ba" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://linkedin.com/company/impulsocreativo-ba" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://wa.me/5491130450713?text=%C2%A1Hola!%20Vi%20el%20sitio%20de%20Impulso%20Creativo%20y%20me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20sus%20servicios." target="_blank" rel="noopener noreferrer" data-origen="footer">WhatsApp</a>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
       <p class="footer-copy">© 2026 Impulso Creativo · Buenos Aires, Argentina</p>
-      <p class="footer-copy">Diseñado con propósito.</p>
     </div>
   </div>
 </footer>
