@@ -116,7 +116,7 @@
 .sbweb { padding: 14px 18px 18px; color: var(--sb-bosque); }
 .sbweb-nav { display: flex; gap: 14px; align-items: center; font-size: 11px; }
 .sbweb-logo { display: flex; align-items: center; gap: 6px; margin-right: auto; font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: .08em; font-weight: 500; }
-.sbweb-logo svg { width: 22px; height: 22px; }
+.sbweb-logo svg, .sbweb-logo img { width: 22px; height: 22px; }
 .sbweb-hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; align-items: center; margin-top: 16px; }
 .sbweb-h { font-family: 'Cormorant Garamond', serif; font-size: 30px; line-height: 1.05; }
 .sbweb-p { font-size: 12px; margin: 8px 0 12px; color: #5d6f64; }
@@ -230,7 +230,7 @@
 .sbweb-lg { height: 100%; padding: 22px 36px; display: flex; flex-direction: column; }
 .sbweb-lg .sbweb-nav { font-size: 13px; gap: 26px; }
 .sbweb-lg .sbweb-logo { font-size: 18px; }
-.sbweb-lg .sbweb-logo svg { width: 30px; height: 30px; }
+.sbweb-lg .sbweb-logo svg, .sbweb-lg .sbweb-logo img { width: 30px; height: 30px; }
 .sbweb-lg .sbweb-nav .sbweb-btn { padding: 7px 16px; }
 .sbweb-lg .sbweb-hero { grid-template-columns: 1.2fr .8fr; gap: 40px; margin-top: 26px; flex: 1; }
 .sbweb-kicker { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--sb-coral); font-weight: 700; margin-bottom: 10px; }
@@ -245,7 +245,7 @@
 @media (max-width: 700px) {
   .sbweb-lg { padding: 10px 12px; }
   .sbweb-lg .sbweb-nav span:not(.sbweb-logo) { display: none; }
-  .sbweb-lg .sbweb-logo { font-size: 11px; } .sbweb-lg .sbweb-logo svg { width: 18px; height: 18px; }
+  .sbweb-lg .sbweb-logo { font-size: 11px; } .sbweb-lg .sbweb-logo svg, .sbweb-lg .sbweb-logo img { width: 18px; height: 18px; }
   .sbweb-lg .sbweb-hero { margin-top: 8px; gap: 10px; }
   .sbweb-lg .sbweb-h { font-size: 20px; }
   .sbweb-lg .sbweb-p, .sbweb-kicker { display: none; }
@@ -388,3 +388,14 @@
 }
 #publicidad .vis-side .tag-prop { align-self: center; }
 @media (max-width: 600px) { #publicidad .vis-side .tag-prop { align-self: flex-start; } }
+
+/* ══ Logo real de Silvina Benítez (archivos de su manual de marca) ══ */
+.sb-avatar { background: #fcfcfc; }
+.sb-avatar img { width: 16px; height: 16px; display: block; }
+.ad-post-head .sb-avatar img { width: 13px; height: 13px; }
+.brand-tile { background: #fcfcfc; }
+.brand-tile .sb-logo { width: 100%; height: auto; }
+.st-sheet { background: #fcfcfc; }
+.st-sheet .sb-logo { width: 62%; height: auto; }
+.st-card { background: #464342; }
+.st-card span img { width: 34px; height: 34px; display: block; }
