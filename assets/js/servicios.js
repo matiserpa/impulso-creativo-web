@@ -62,21 +62,25 @@
     reserva.querySelectorAll('[data-next]').forEach(function (b) { b.addEventListener('click', function () { ir(Math.min(paso + 1, 2)); }); });
     reserva.querySelector('[data-reset]').addEventListener('click', function () { ir(0); });
 
-    /* Pantalla inclinada que se endereza con el scroll (una sola vez en la página) */
-    var tilt = reserva;
-    if (!reduce && 'IntersectionObserver' in window) {
-      var onScroll = function () {
-        var r = tilt.getBoundingClientRect();
-        var vh = window.innerHeight;
-        var p = Math.min(Math.max((vh - r.top) / (vh * 0.7), 0), 1);
-        tilt.style.transform = 'rotateX(' + (22 * (1 - p)).toFixed(2) + 'deg) scale(' + (0.94 + 0.06 * p).toFixed(3) + ')';
-      };
-      var activo = false;
-      new IntersectionObserver(function (e) {
-        if (e[0].isIntersecting && !activo) { activo = true; window.addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
-        else if (!e[0].isIntersecting && activo) { activo = false; window.removeEventListener('scroll', onScroll); }
-      }).observe(tilt);
-    }
+  }
+
+  /* ── Notebook: la pantalla arranca inclinada hacia atrás y se endereza al bajar ── */
+  var laptop = document.querySelector('[data-laptop]');
+  if (laptop && !reduce && 'IntersectionObserver' in window) {
+    var tapa = laptop.querySelector('.laptop-lid');
+    var abrir = function () {
+      var r = laptop.getBoundingClientRect();
+      var vh = window.innerHeight;
+      /* 0 cuando la notebook asoma abajo, 1 cuando su parte de arriba llega al 25 % de la pantalla */
+      var p = Math.min(Math.max((vh - r.top) / (vh * 0.75), 0), 1);
+      tapa.style.setProperty('--lid', (68 * (1 - p)).toFixed(2) + 'deg');
+    };
+    var mirando = false;
+    abrir();
+    new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting && !mirando) { mirando = true; window.addEventListener('scroll', abrir, { passive: true }); abrir(); }
+      else if (!e[0].isIntersecting && mirando) { mirando = false; window.removeEventListener('scroll', abrir); }
+    }, { rootMargin: '200px 0px' }).observe(laptop);
   }
 
   /* ── Números que cuentan hacia arriba ── */
