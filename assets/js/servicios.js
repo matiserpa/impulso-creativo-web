@@ -157,6 +157,17 @@
         setTimeout(function () { form.nombre.focus(); }, 50);
       });
     });
+    // Llegada desde otra página con index.html?origen=...#diagnostico: abre el formulario
+    if (location.hash === '#diagnostico') {
+      var hb = document.querySelector('[data-abrir-form][data-origen="header"]');
+      if (hb) {
+        var o = new URLSearchParams(location.search).get('origen');
+        var prev = hb.dataset.origen;
+        if (o) hb.dataset.origen = o.slice(0, 40);
+        hb.click();
+        hb.dataset.origen = prev;
+      }
+    }
     dlg.querySelectorAll('[data-cerrar]').forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
 
