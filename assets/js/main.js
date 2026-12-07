@@ -215,7 +215,7 @@ function icTrack(evento, params) {
     // Clicks a WhatsApp (CTA, footer, botón flotante)
     document.querySelectorAll('a[href*="wa.me"], a[href*="api.whatsapp"]').forEach(function (el) {
       el.addEventListener('click', function () {
-        icTrack('whatsapp_click', { origen: el.className || 'link' });
+        icTrack('whatsapp_click', { origen: el.dataset.origen || el.className || 'link', pagina: location.pathname });
       });
     });
     // Clicks a los CTA "Hablemos" (a la página de contacto)
