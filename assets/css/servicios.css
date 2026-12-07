@@ -124,7 +124,7 @@
 .sbweb-hero img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 120px 120px 10px 10px; }
 .sbweb-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 14px; }
 .sbweb-cards span { background: var(--sb-piedra); border-radius: 8px; padding: 10px; font-family: 'Cormorant Garamond', serif; font-size: 15px; display: flex; flex-direction: column; }
-.sbweb-cards em { font-style: normal; font-family: var(--font-text); font-size: 10px; color: var(--sb-coral); font-weight: 600; margin-top: 4px; }
+.sbweb-cards em, .sbweb-cards .sbweb-more { font-style: normal; font-family: var(--font-text); font-size: 10px; color: var(--sb-coral); font-weight: 600; margin-top: 4px; }
 
 /* ══ PARA QUIÉN ══ */
 .sv-para { background: var(--arena); padding: 26px 0; }
@@ -241,7 +241,7 @@
 .sbweb-lg .sbweb-cards { gap: 14px; margin-top: 20px; }
 .sbweb-lg .sbweb-cards span { flex-direction: row; align-items: center; gap: 10px; font-size: 16px; flex-wrap: wrap; }
 .sbweb-lg .sbweb-cards img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
-.sbweb-lg .sbweb-cards em { width: 100%; padding-left: 54px; margin-top: -8px; }
+.sbweb-lg .sbweb-cards em, .sbweb-lg .sbweb-cards .sbweb-more { width: 100%; padding-left: 54px; margin-top: -8px; }
 @media (max-width: 700px) {
   .sbweb-lg { padding: 10px 12px; }
   .sbweb-lg .sbweb-nav span:not(.sbweb-logo) { display: none; }
@@ -399,3 +399,4 @@
 .st-sheet .sb-logo { width: 62%; height: auto; }
 .st-card { background: #464342; }
 .st-card span img { width: 34px; height: 34px; display: block; }
+.sbweb-more { text-decoration: none; } .sbweb-more:hover { text-decoration: underline; }
