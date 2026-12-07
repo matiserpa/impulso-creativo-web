@@ -116,7 +116,7 @@
 .sbweb { padding: 14px 18px 18px; color: var(--sb-bosque); }
 .sbweb-nav { display: flex; gap: 14px; align-items: center; font-size: 11px; }
 .sbweb-logo { display: flex; align-items: center; gap: 6px; margin-right: auto; font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: .08em; font-weight: 500; }
-.sbweb-logo svg { width: 22px; height: 22px; }
+.sbweb-logo svg, .sbweb-logo img { width: 22px; height: 22px; }
 .sbweb-hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; align-items: center; margin-top: 16px; }
 .sbweb-h { font-family: 'Cormorant Garamond', serif; font-size: 30px; line-height: 1.05; }
 .sbweb-p { font-size: 12px; margin: 8px 0 12px; color: #5d6f64; }
@@ -124,7 +124,7 @@
 .sbweb-hero img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 120px 120px 10px 10px; }
 .sbweb-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 14px; }
 .sbweb-cards span { background: var(--sb-piedra); border-radius: 8px; padding: 10px; font-family: 'Cormorant Garamond', serif; font-size: 15px; display: flex; flex-direction: column; }
-.sbweb-cards em { font-style: normal; font-family: var(--font-text); font-size: 10px; color: var(--sb-coral); font-weight: 600; margin-top: 4px; }
+.sbweb-cards em, .sbweb-cards .sbweb-more { font-style: normal; font-family: var(--font-text); font-size: 10px; color: var(--sb-coral); font-weight: 600; margin-top: 4px; }
 
 /* ══ PARA QUIÉN ══ */
 .sv-para { background: var(--arena); padding: 26px 0; }
@@ -230,7 +230,7 @@
 .sbweb-lg { height: 100%; padding: 22px 36px; display: flex; flex-direction: column; }
 .sbweb-lg .sbweb-nav { font-size: 13px; gap: 26px; }
 .sbweb-lg .sbweb-logo { font-size: 18px; }
-.sbweb-lg .sbweb-logo svg { width: 30px; height: 30px; }
+.sbweb-lg .sbweb-logo svg, .sbweb-lg .sbweb-logo img { width: 30px; height: 30px; }
 .sbweb-lg .sbweb-nav .sbweb-btn { padding: 7px 16px; }
 .sbweb-lg .sbweb-hero { grid-template-columns: 1.2fr .8fr; gap: 40px; margin-top: 26px; flex: 1; }
 .sbweb-kicker { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--sb-coral); font-weight: 700; margin-bottom: 10px; }
@@ -241,11 +241,11 @@
 .sbweb-lg .sbweb-cards { gap: 14px; margin-top: 20px; }
 .sbweb-lg .sbweb-cards span { flex-direction: row; align-items: center; gap: 10px; font-size: 16px; flex-wrap: wrap; }
 .sbweb-lg .sbweb-cards img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
-.sbweb-lg .sbweb-cards em { width: 100%; padding-left: 54px; margin-top: -8px; }
+.sbweb-lg .sbweb-cards em, .sbweb-lg .sbweb-cards .sbweb-more { width: 100%; padding-left: 54px; margin-top: -8px; }
 @media (max-width: 700px) {
   .sbweb-lg { padding: 10px 12px; }
   .sbweb-lg .sbweb-nav span:not(.sbweb-logo) { display: none; }
-  .sbweb-lg .sbweb-logo { font-size: 11px; } .sbweb-lg .sbweb-logo svg { width: 18px; height: 18px; }
+  .sbweb-lg .sbweb-logo { font-size: 11px; } .sbweb-lg .sbweb-logo svg, .sbweb-lg .sbweb-logo img { width: 18px; height: 18px; }
   .sbweb-lg .sbweb-hero { margin-top: 8px; gap: 10px; }
   .sbweb-lg .sbweb-h { font-size: 20px; }
   .sbweb-lg .sbweb-p, .sbweb-kicker { display: none; }
@@ -388,3 +388,15 @@
 }
 #publicidad .vis-side .tag-prop { align-self: center; }
 @media (max-width: 600px) { #publicidad .vis-side .tag-prop { align-self: flex-start; } }
+
+/* ══ Logo real de Silvina Benítez (archivos de su manual de marca) ══ */
+.sb-avatar { background: #fcfcfc; }
+.sb-avatar img { width: 16px; height: 16px; display: block; }
+.ad-post-head .sb-avatar img { width: 13px; height: 13px; }
+.brand-tile { background: #fcfcfc; }
+.brand-tile .sb-logo { width: 100%; height: auto; }
+.st-sheet { background: #fcfcfc; }
+.st-sheet .sb-logo { width: 62%; height: auto; }
+.st-card { background: #464342; }
+.st-card span img { width: 34px; height: 34px; display: block; }
+.sbweb-more { text-decoration: none; } .sbweb-more:hover { text-decoration: underline; }

@@ -611,3 +611,13 @@ a.contact-info-value:hover { color: var(--verde); }
   .story-quote-card { padding: var(--space-md); }
   .value-card { padding: var(--space-md); }
 }
+
+/* Portfolio: tarjetas de web con barra de navegador */
+.pf-browser { display: flex; flex-direction: column; background: #1b1b1b; }
+.pf-bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: #2a2a2a; color: rgba(255,255,255,.7); font-size: 11px; flex-shrink: 0; }
+.pf-bar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.25); }
+.pf-bar span { margin-left: 8px; }
+.pf-browser > img { flex: 1; min-height: 0; object-position: center 40%; }
+.pf-sb { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; background: #fcfcfc; }
+.pf-sb .pf-sb-logo { width: 78%; height: auto; object-fit: contain; justify-self: center; }
+.pf-sb .pf-sb-pic { height: 100%; width: 100%; object-fit: cover; }
