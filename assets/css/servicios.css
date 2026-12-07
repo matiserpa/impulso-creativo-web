@@ -400,3 +400,13 @@
 .st-card { background: #464342; }
 .st-card span img { width: 34px; height: 34px; display: block; }
 .sbweb-more { text-decoration: none; } .sbweb-more:hover { text-decoration: underline; }
+
+/* Marcas con las que trabajamos */
+.sv-marcas { background: var(--marfil, #f6f3ee); padding: 40px 0; border-top: 1px solid rgba(0,0,0,.06); }
+.sv-marcas-inner { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.sv-marcas-list { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px 64px; list-style: none; margin: 0; padding: 0; }
+.sv-marcas-list a { display: block; border-radius: 8px; }
+.sv-marcas-list img { display: block; height: 72px; width: auto; filter: grayscale(1); opacity: .75; transition: opacity .2s, filter .2s; }
+.sv-marcas-list a:hover img, .sv-marcas-list a:focus-visible img { filter: none; opacity: 1; }
+@media (max-width: 600px) { .sv-marcas-list { gap: 20px 40px; } .sv-marcas-list img { height: 56px; } }
+@media (prefers-reduced-motion: reduce) { .sv-marcas-list img { transition: none; } }
