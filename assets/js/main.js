@@ -11,7 +11,7 @@ function icTrack(evento, params) {
   window.dataLayer.push(Object.assign({ event: evento }, params));
   if (typeof window.gtag === 'function') window.gtag('event', evento, params);
   if (typeof window.fbq === 'function') {
-    var mp = { whatsapp_click: 'Contact', generate_lead: 'Lead', cta_contacto: 'Lead', social_click: 'ViewContent' };
+    var mp = { whatsapp_click: 'Contact', mail_click: 'Contact', generate_lead: 'Lead', cta_contacto: 'Lead', social_click: 'ViewContent' };
     if (mp[evento]) window.fbq('track', mp[evento]);
   }
 }
@@ -216,6 +216,12 @@ function icTrack(evento, params) {
     document.querySelectorAll('a[href*="wa.me"], a[href*="api.whatsapp"]').forEach(function (el) {
       el.addEventListener('click', function () {
         icTrack('whatsapp_click', { origen: el.dataset.origen || el.className || 'link', pagina: location.pathname });
+      });
+    });
+    // Clicks al mail (hola@impulsocreativo.com.ar)
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        icTrack('mail_click', { origen: el.dataset.origen || 'link', pagina: location.pathname });
       });
     });
     // Clicks a los CTA "Hablemos" (a la página de contacto)
