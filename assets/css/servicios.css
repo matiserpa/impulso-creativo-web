@@ -85,13 +85,21 @@
 .story-list li.is-on b { color: var(--negro); }
 
 /* Marca */
-.brand-tile { width: 200px; aspect-ratio: 1; border-radius: var(--radius-md); background: var(--sb-piedra); display: grid; place-items: center; padding: 18px; }
-.brand-tile .sb-logo { width: 100%; }
-.palette { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 12px; color: var(--negro); }
-.palette li { display: flex; align-items: center; gap: 8px; }
-.palette i { width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgba(0,0,0,.08); }
-.feed-apply { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--tierra); }
-.feed-apply img { width: 72px; aspect-ratio: 4/5; object-fit: cover; border-radius: 6px; }
+/* Marca: una lámina de marca que ocupa la vitrina entera, como las otras pestañas
+   (logotipo grande arriba; símbolo, paleta y aplicación real abajo). */
+.brand-board { display: flex; flex-direction: column; gap: 12px; }
+.brand-board figure { margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.brand-board figcaption { font-family: var(--font-display); font-weight: 700; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--tierra); }
+.bb-tile { border-radius: var(--radius-md); overflow: hidden; border: 1px solid rgba(0,0,0,.06); }
+.bb-logo .bb-tile { height: 144px; background: #fcfcfc; display: grid; place-items: center; }
+.bb-logo .sb-logo { width: 50%; max-width: 220px; height: auto; }
+.bb-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.bb-row .bb-tile { aspect-ratio: 4/5; }
+.bb-simbolo { background: #464342; display: grid; place-items: center; }
+.bb-simbolo img { width: 46%; height: auto; }
+.bb-paleta { display: grid; grid-template-rows: repeat(4, 1fr); }
+.bb-paleta li { display: flex; align-items: flex-end; padding: 0 10px 6px; font-size: 11.5px; font-weight: 600; color: #2b2a29; }
+.bb-feed img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* Anuncios */
 .ad-card { width: 210px; background: #fff; border: 1px solid var(--borde); border-radius: var(--radius-md); overflow: hidden; font-size: 12px; }
@@ -393,8 +401,6 @@
 .sb-avatar { background: #fcfcfc; }
 .sb-avatar img { width: 16px; height: 16px; display: block; }
 .ad-post-head .sb-avatar img { width: 13px; height: 13px; }
-.brand-tile { background: #fcfcfc; }
-.brand-tile .sb-logo { width: 100%; height: auto; }
 .st-sheet { background: #fcfcfc; }
 .st-sheet .sb-logo { width: 62%; height: auto; }
 .st-card { background: #464342; }
