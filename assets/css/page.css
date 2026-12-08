@@ -297,6 +297,33 @@
 }
 .portfolio-card .btn-ghost { margin-top: auto; }
 
+/* Toda la tarjeta lleva al caso: el enlace del botón se estira sobre la card */
+.portfolio-card { position: relative; }
+.portfolio-card .btn-ghost {
+  align-self: stretch; justify-content: center;
+  min-height: 48px; padding: 12px 20px;
+  font-size: 16px;
+  color: var(--verde);
+  border: 1.5px solid var(--verde);
+  border-radius: var(--radius-sm);
+}
+.portfolio-card .btn-ghost::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  border-radius: var(--radius-md);
+}
+.portfolio-card:has(.btn-ghost) { cursor: pointer; }
+.portfolio-card:has(.btn-ghost):hover .btn-ghost {
+  background: var(--verde); color: var(--marfil); gap: 12px;
+}
+.portfolio-card .btn-ghost:focus-visible { outline: none; }
+.portfolio-card:has(.btn-ghost:focus-visible) {
+  outline: 3px solid var(--verde); outline-offset: 3px;
+}
+/* Las tarjetas sin enlace no se levantan: no prometen un clic */
+.portfolio-card:not(:has(.btn-ghost)):hover {
+  transform: none; border-color: var(--borde);
+}
+
 /* CTA próximo caso */
 .section-cta-next {
   padding: var(--space-xl) 0;
