@@ -339,6 +339,9 @@
 .wa-dot[hidden] { display: none; }
 .wa-bubble { position: relative; width: 270px; background: #fff; border-radius: 14px 14px 4px 14px; padding: 14px 34px 14px 16px; box-shadow: 0 16px 40px -14px rgba(0,0,0,.35); font-size: 14px; line-height: 1.45; color: var(--negro); animation: vpIn .4s var(--ease-out); }
 .wa-bubble[hidden] { display: none; }
+.wa-float .wa-bubble { transition: opacity .25s var(--ease), transform .25s var(--ease), visibility .25s; }
+.wa-float.en-pie .wa-bubble { opacity: 0; visibility: hidden; transform: translateY(8px); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .wa-float .wa-bubble { transition: none; animation: none; } }
 .wa-who { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--verde); margin-bottom: 4px; }
 .wa-who i { width: 8px; height: 8px; border-radius: 50%; background: #25D366; }
 .wa-close { position: absolute; top: 6px; right: 8px; width: 28px; height: 28px; font-size: 18px; color: var(--tierra); }
