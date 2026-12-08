@@ -328,21 +328,6 @@
 .sv-cta .label-inv { color: rgba(245,243,239,.8); }
 
 
-/* ══ WHATSAPP QUE SALUDA ══ */
-.wa-float { position: fixed; right: 24px; bottom: 24px; z-index: 300; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
-.wa-btn { position: relative; width: 64px; height: 64px; border-radius: 50%; background: #25D366; display: grid; place-items: center; box-shadow: 0 10px 30px -6px rgba(37,211,102,.6); transition: transform var(--dur) var(--ease); }
-.wa-btn:hover { transform: scale(1.07); }
-.wa-btn svg { width: 32px; height: 32px; fill: #fff; }
-.wa-btn::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25D366; animation: waPulse 2.4s ease-out infinite; }
-@keyframes waPulse { from { transform: scale(1); opacity: .7; } to { transform: scale(1.5); opacity: 0; } }
-.wa-dot { position: absolute; top: -2px; right: -2px; width: 20px; height: 20px; border-radius: 50%; background: #E5483B; color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; border: 2px solid #fff; }
-.wa-dot[hidden] { display: none; }
-.wa-bubble { position: relative; width: 270px; background: #fff; border-radius: 14px 14px 4px 14px; padding: 14px 34px 14px 16px; box-shadow: 0 16px 40px -14px rgba(0,0,0,.35); font-size: 14px; line-height: 1.45; color: var(--negro); animation: vpIn .4s var(--ease-out); }
-.wa-bubble[hidden] { display: none; }
-.wa-who { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--verde); margin-bottom: 4px; }
-.wa-who i { width: 8px; height: 8px; border-radius: 50%; background: #25D366; }
-.wa-close { position: absolute; top: 6px; right: 8px; width: 28px; height: 28px; font-size: 18px; color: var(--tierra); }
-
 /* ══ FORMULARIO ══ */
 .diag { margin: auto; width: min(520px, calc(100% - 32px)); border: 0; border-radius: var(--radius-lg); padding: 0; background: var(--marfil); box-shadow: 0 40px 80px -30px rgba(0,0,0,.5); }
 .diag::backdrop { background: rgba(15,18,16,.55); backdrop-filter: blur(3px); }
@@ -376,8 +361,6 @@
   .svc-foot .btn { width: 100%; justify-content: center; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stat { padding: 20px 16px; }
-  .wa-bubble { width: 240px; }
-  .wa-float { right: 16px; bottom: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

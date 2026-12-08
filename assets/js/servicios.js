@@ -136,6 +136,13 @@
     };
     wa.querySelector('.wa-close').addEventListener('click', cerrar);
     wa.querySelector('.wa-btn').addEventListener('click', cerrar);
+    /* En el pie ya están WhatsApp y el mail: el saludo se esconde para no taparlos */
+    var pie = document.querySelector('footer');
+    if (pie && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        wa.classList.toggle('en-pie', e[0].isIntersecting);
+      }).observe(pie);
+    }
   }
 
   /* ── Formulario de diagnóstico (Formspree) ── */
