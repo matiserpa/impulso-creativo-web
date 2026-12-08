@@ -655,5 +655,5 @@ a.contact-info-value:hover { color: var(--verde); }
 .pf-browser--fit { background: #fff; } .pf-browser--fit > img { object-fit: contain; }
 .pf-fit-dark{background:#0d1020;display:flex;align-items:center}
 .pf-fit-dark.pf-fit-pontexo{background:#1e1b4a}
-.pf-fit-dark.pf-fit-cepanel{background:#143833}
+.pf-fit-dark.pf-fit-cepanel{background:#dce5df}
 .pf-fit-dark img{object-fit:contain;width:100%;height:100%}
