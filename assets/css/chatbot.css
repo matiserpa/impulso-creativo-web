@@ -1,0 +1,89 @@
+/* ─────────────────────────────────────────
+   IMPULSO CREATIVO — Asistente del sitio (chat con IA)
+   Abajo a la izquierda, para no chocar con el WhatsApp flotante de la derecha.
+   ───────────────────────────────────────── */
+
+.icchat { position: fixed; left: 24px; bottom: 24px; z-index: 290; font-family: var(--font-text); }
+
+.icchat-launcher {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 52px; padding: 0 20px 0 16px;
+  border-radius: 999px; border: 1.5px solid var(--verde);
+  background: var(--verde); color: var(--marfil);
+  font-size: var(--text-sm); font-weight: 600; letter-spacing: .01em;
+  box-shadow: 0 12px 30px -10px rgba(31,74,56,.55);
+  cursor: pointer; transition: transform var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.icchat-launcher:hover { background: var(--verde-hover); transform: translateY(-2px); }
+.icchat-launcher:focus-visible { outline: 3px solid var(--caramelo); outline-offset: 3px; }
+.icchat-launcher svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
+.icchat.is-open { z-index: 400; }
+.icchat.is-open .icchat-launcher { display: none; }
+
+.icchat-panel {
+  position: fixed; left: 24px; bottom: 24px;
+  width: 380px; height: min(600px, calc(100dvh - 48px));
+  display: flex; flex-direction: column;
+  background: var(--marfil); color: var(--negro);
+  border: 1px solid var(--borde); border-radius: var(--radius-lg);
+  box-shadow: 0 30px 60px -20px rgba(15,18,16,.45);
+  overflow: hidden;
+  animation: icchatIn .25s var(--ease-out);
+}
+.icchat-panel[hidden] { display: none; }
+
+.icchat-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 16px 14px 20px; background: var(--bosque, #1F4A38); color: var(--marfil); }
+.icchat-t { font-family: var(--font-display); font-weight: 700; font-size: 16px; line-height: 1.3; }
+.icchat-sub { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 12px; color: rgba(245,243,239,.82); }
+.icchat-sub i { width: 8px; height: 8px; border-radius: 50%; background: #6FD3A4; flex: none; }
+.icchat-close { width: 36px; height: 36px; margin: -4px -4px 0 0; border-radius: 50%; font-size: 24px; line-height: 1; color: var(--marfil); background: transparent; border: 0; cursor: pointer; }
+.icchat-close:hover { background: rgba(245,243,239,.12); }
+.icchat-close:focus-visible { outline: 2px solid var(--caramelo); outline-offset: 1px; }
+
+.icchat-msgs { flex: 1; overflow-y: auto; padding: 18px 16px 8px; display: flex; flex-direction: column; gap: 10px; overscroll-behavior: contain; }
+.icchat-msg { max-width: 86%; padding: 10px 14px; border-radius: 14px; font-size: 14.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.icchat-bot { align-self: flex-start; background: #fff; border: 1px solid var(--borde); border-bottom-left-radius: 4px; }
+.icchat-user { align-self: flex-end; background: var(--verde); color: var(--marfil); border-bottom-right-radius: 4px; }
+.icchat-msg a { color: var(--verde); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.icchat-user a { color: var(--marfil); }
+
+.icchat-typing { display: inline-flex; gap: 5px; padding: 14px 16px; }
+.icchat-typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--tierra-claro); animation: icchatDot 1.2s infinite ease-in-out; }
+.icchat-typing span:nth-child(2) { animation-delay: .15s; }
+.icchat-typing span:nth-child(3) { animation-delay: .3s; }
+
+.icchat-sug { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 16px 10px; }
+.icchat-sug[hidden] { display: none; }
+.icchat-sug button { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--borde-fuerte); background: transparent; color: var(--verde); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.icchat-sug button:hover { border-color: var(--verde); background: var(--verde-muted); }
+
+.icchat-form { display: flex; align-items: flex-end; gap: 8px; margin: 0 12px; padding: 8px 8px 8px 14px; background: #fff; border: 1px solid var(--borde-fuerte); border-radius: 14px; }
+.icchat-form:focus-within { border-color: var(--verde); }
+.icchat-form textarea { flex: 1; min-height: 24px; max-height: 120px; padding: 6px 0; border: 0; outline: 0; resize: none; background: transparent; font: inherit; font-size: 15px; line-height: 1.4; color: var(--negro); }
+.icchat-send { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 10px; border: 0; background: var(--verde); color: var(--marfil); cursor: pointer; }
+.icchat-send:hover { background: var(--verde-hover); }
+.icchat-send:disabled { opacity: .5; cursor: wait; }
+.icchat-send svg { width: 18px; height: 18px; fill: currentColor; }
+.icchat-send:focus-visible { outline: 2px solid var(--caramelo); outline-offset: 2px; }
+
+.icchat-foot { padding: 8px 16px 12px; font-size: 11.5px; line-height: 1.4; color: var(--tierra); text-align: center; }
+.icchat-foot a { color: var(--verde); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+.icchat-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+@keyframes icchatIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes icchatDot { 0%, 80%, 100% { opacity: .3; transform: none; } 40% { opacity: 1; transform: translateY(-3px); } }
+
+@media (max-width: 600px) {
+  .icchat { left: 16px; bottom: 16px; }
+  .icchat-launcher { height: 52px; padding: 0 16px 0 14px; }
+  /* En celular el chat ocupa toda la pantalla y tapa el WhatsApp flotante */
+  .icchat-panel { left: 0; right: 0; bottom: 0; top: 0; width: auto; height: 100dvh; border-radius: 0; border: 0; }
+  .icchat-msg { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icchat-panel, .icchat-typing span { animation: none; }
+  .icchat-launcher { transition: none; }
+  .icchat-launcher:hover { transform: none; }
+}
