@@ -1,7 +1,8 @@
 /* ─────────────────────────────────────────
    IMPULSO CREATIVO — Asistente del sitio (chat con IA)
    Habla con un Cloudflare Worker (plan gratis) que le pregunta a Google
-   Gemini y manda los datos del interesado a Formspree, que avisa por mail.
+   Gemini. Cuando alguien deja sus datos, el Worker los devuelve y esta
+   página los manda a Formspree (xdarwodb), que avisa por mail.
    Usa el mismo formato que el chat de n8n (action, sessionId, chatInput),
    así que también sirve con un nodo "Chat Trigger" de n8n.
 
@@ -161,6 +162,24 @@
   });
   form.addEventListener('submit', function (e) { e.preventDefault(); mandar(input.value); });
 
+  /* Aviso por mail del interesado: sale del navegador, como el formulario */
+  function avisarInteresado(d) {
+    if (!d || !d.nombre) return;
+    fetch('https://formspree.io/f/xdarwodb', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: 'Nuevo interesado desde el chat de la web',
+        origen: 'chatbot',
+        pagina: location.pathname,
+        nombre: d.nombre, whatsapp: d.whatsapp || '', email: d.email || '',
+        rubro: d.rubro || '', interes: d.interes || '', resumen: d.resumen || ''
+      })
+    }).then(function (r) {
+      if (r.ok) track('generate_lead', { form: 'chatbot', servicio: d.interes || '' });
+    }).catch(function () { /* el bot ya ofreció el WhatsApp */ });
+  }
+
   function mandar(texto) {
     texto = String(texto || '').trim().slice(0, MAX_LARGO);
     if (!texto || ocupado) return;
@@ -212,6 +231,7 @@
         guardar();
         escribiendo.remove();
         burbuja('bot', resp);
+        if (data.interesado) avisarInteresado(data.interesado);
       })
       .catch(function () {
         escribiendo.remove();
