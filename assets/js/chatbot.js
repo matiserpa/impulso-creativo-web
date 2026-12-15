@@ -1,12 +1,13 @@
 /* ─────────────────────────────────────────
    IMPULSO CREATIVO — Asistente del sitio (chat con IA)
-   Habla con un flujo de n8n (nodo "Chat Trigger", modo Embedded chat).
-   El flujo usa Google Gemini para responder y guarda los datos del
-   interesado mandándolos a Formspree, que avisa por mail.
+   Habla con un Cloudflare Worker (plan gratis) que le pregunta a Google
+   Gemini y manda los datos del interesado a Formspree, que avisa por mail.
+   Usa el mismo formato que el chat de n8n (action, sessionId, chatInput),
+   así que también sirve con un nodo "Chat Trigger" de n8n.
 
-   Para activarlo: pegá en WEBHOOK_URL la "Chat URL" del nodo Chat Trigger
-   (n8n > nodo "Mensaje del chat" > Chat URL). Si queda vacío, el chat no
-   aparece en la web.
+   Para activarlo: pegá en WEBHOOK_URL la dirección del Worker
+   (https://asistente-impulso.<cuenta>.workers.dev). Si queda vacío, el chat
+   no aparece en la web.
    ───────────────────────────────────────── */
 
 'use strict';
@@ -169,6 +170,7 @@
       return;
     }
 
+    var historial = estado.mensajes.slice(-16);
     estado.mensajes.push({ rol: 'user', texto: texto });
     estado.enviados += 1;
     guardar();
@@ -197,6 +199,7 @@
         action: 'sendMessage',
         sessionId: estado.id,
         chatInput: texto,
+        historial: historial,
         metadata: { pagina: location.pathname }
       }),
       signal: ctrl ? ctrl.signal : undefined
