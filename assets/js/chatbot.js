@@ -13,10 +13,10 @@
 'use strict';
 
 (function () {
-  var WEBHOOK_URL = '';
+  var WEBHOOK_URL = 'https://asistente-impulso.serpa-matias.workers.dev';
 
   var WA_URL = 'https://wa.me/5491130450713?text=' + encodeURIComponent('¡Hola! Vengo del asistente de la web de Impulso Creativo.');
-  var MAX_MENSAJES = 25;          // por conversación, para no gastar ejecuciones de n8n
+  var MAX_MENSAJES = 25;          // por conversación, para cuidar el límite gratis de Gemini
   var MAX_LARGO = 500;
   var CLAVE = 'ic-chat-v1';       // sessionStorage: la charla sigue al cambiar de página
 
