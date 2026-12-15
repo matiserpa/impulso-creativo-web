@@ -106,45 +106,6 @@
     nums.forEach(function (n) { io.observe(n); });
   }
 
-  /* ── WhatsApp que saluda a los 3 segundos ── */
-  var wa = document.querySelector('[data-wa]');
-  if (wa) {
-    var burbuja = wa.querySelector('.wa-bubble');
-    var punto = wa.querySelector('.wa-dot');
-    var visto = false;
-    try { visto = sessionStorage.getItem('ic_wa_saludo') === '1'; } catch (e) {}
-    if (!visto) {
-      /* En celular espera a que la persona baje del hero, para no tapar los botones */
-      var celular = window.matchMedia('(max-width: 600px)').matches;
-      var listo = !celular, tiempo = false, mostrado = false;
-      var saludar = function () {
-        if (mostrado || !listo || !tiempo || document.querySelector('.diag[open]')) return;
-        mostrado = true; burbuja.hidden = false; punto.hidden = false;
-        track('whatsapp_saludo_visto');
-      };
-      setTimeout(function () { tiempo = true; saludar(); }, 3000);
-      if (celular) {
-        var alBajar = function () {
-          if (window.scrollY > window.innerHeight * 0.9) { listo = true; window.removeEventListener('scroll', alBajar); saludar(); }
-        };
-        window.addEventListener('scroll', alBajar, { passive: true });
-      }
-    }
-    var cerrar = function () {
-      burbuja.hidden = true; punto.hidden = true;
-      try { sessionStorage.setItem('ic_wa_saludo', '1'); } catch (e) {}
-    };
-    wa.querySelector('.wa-close').addEventListener('click', cerrar);
-    wa.querySelector('.wa-btn').addEventListener('click', cerrar);
-    /* En el pie ya están WhatsApp y el mail: el saludo se esconde para no taparlos */
-    var pie = document.querySelector('footer');
-    if (pie && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) {
-        wa.classList.toggle('en-pie', e[0].isIntersecting);
-      }).observe(pie);
-    }
-  }
-
   /* ── Formulario de diagnóstico (Formspree) ── */
   var dlg = document.getElementById('diag');
   var form = document.getElementById('diag-form');
